@@ -5,7 +5,7 @@ category: impacket
 
 # badsuccessor.py
 
-[badsuccessor.py](https://github.com/fortra/impacket/blob/master/examples/badsuccessor.py) exploits **delegated Managed Service Accounts (dMSA)** — the "BadSuccessor" technique. By creating or modifying a dMSA and setting its `msDS-ManagedAccountPrecededByLink` to a privileged account, an attacker who can create objects in an OU can have the KDC issue the dMSA a PAC inheriting the target's privileges, effectively impersonating Domain Admins, Domain Controllers or Protected Users.
+[badsuccessor.py](https://github.com/fortra/impacket/blob/master/examples/badsuccessor.py) exploits **delegated Managed Service Accounts (dMSA)**, the "BadSuccessor" technique. By creating or modifying a dMSA and setting its `msDS-ManagedAccountPrecededByLink` to a privileged account, an attacker who can create objects in an OU can have the KDC issue the dMSA a PAC inheriting the target's privileges, effectively impersonating Domain Admins, Domain Controllers or Protected Users.
 
 ## Common options
 

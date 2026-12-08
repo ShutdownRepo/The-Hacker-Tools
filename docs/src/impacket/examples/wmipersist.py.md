@@ -5,7 +5,7 @@ category: impacket
 
 # wmipersist.py
 
-[wmipersist.py](https://github.com/fortra/impacket/blob/master/examples/wmipersist.py) creates (or removes) a WMI **permanent event subscription** — an Event Filter + Event Consumer + binding — to persistently execute a VBS payload when a WQL filter matches or on a timer. This is a classic fileless [persistence](https://www.thehacker.recipes/ad/persistence) technique.
+[wmipersist.py](https://github.com/fortra/impacket/blob/master/examples/wmipersist.py) creates (or removes) a WMI **permanent event subscription** (an Event Filter, an Event Consumer and a binding between them) to persistently execute a VBS payload when a WQL filter matches or on a timer. This is a classic fileless [persistence](https://www.thehacker.recipes/ad/persistence) technique.
 
 ## Commons
 

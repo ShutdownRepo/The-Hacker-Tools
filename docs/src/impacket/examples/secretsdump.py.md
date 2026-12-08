@@ -5,22 +5,22 @@ category: impacket
 
 # secretsdump.py
 
-[secretsdump.py](https://github.com/fortra/impacket/blob/master/examples/secretsdump.py) extracts secrets from Windows machines **without running any agent on the target**. It is the Swiss-army knife of credential dumping in Impacket: local account hashes, LSA secrets, cached domain logons, and full domain databases (NTDS.DIT) are all reachable through it.
+[secretsdump.py](https://github.com/fortra/impacket/blob/master/examples/secretsdump.py) extracts secrets from Windows machines **without running any agent on the target**. It is the most versatile credential-dumping script in Impacket: local account hashes, LSA secrets, cached domain logons, and full domain databases (NTDS.DIT) are all reachable through it.
 
 ## Theory
 
 Depending on the options, `secretsdump.py` dumps different sources:
 
-* **SAM** — local account NT hashes (from the `SAM` + `SYSTEM` hives). See [SAM & LSA secrets](https://www.thehacker.recipes/ad/movement/credentials/dumping/sam-and-lsa-secrets).
-* **LSA secrets** — service account passwords, machine account key, DPAPI keys, cached secrets (from the `SECURITY` + `SYSTEM` hives).
-* **Cached domain credentials** — MSCacheV2/DCC2 "domain cached credentials" for offline cracking.
-* **NTDS.DIT** — the whole Active Directory database (every account's NT hash and Kerberos keys) when run against a Domain Controller. This is the [DCSync](https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync) attack.
+* **SAM**: local account NT hashes (from the `SAM` + `SYSTEM` hives). See [SAM & LSA secrets](https://www.thehacker.recipes/ad/movement/credentials/dumping/sam-and-lsa-secrets).
+* **LSA secrets**: service account passwords, machine account key, DPAPI keys, cached secrets (from the `SECURITY` + `SYSTEM` hives).
+* **Cached domain credentials**: MSCacheV2/DCC2 "domain cached credentials" for offline cracking.
+* **NTDS.DIT**: the whole Active Directory database (every account's NT hash and Kerberos keys) when run against a Domain Controller. This is the [DCSync](https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync) attack.
 
 It can run in three ways:
 
-* **remote** — authenticate to the target (local admin for SAM/LSA; replication rights for NTDS/DCSync) and pull the data over MS-RRP / MS-DRSR.
-* **local live** (`-system`/`-security`/`-sam`/`-ntds` against a mounted volume) — parse hives/DIT from files.
-* **offline** — pass `LOCAL` plus the hive files to parse previously dumped artifacts.
+* **remote**: authenticate to the target (local admin for SAM/LSA; replication rights for NTDS/DCSync) and pull the data over MS-RRP / MS-DRSR.
+* **local live** (`-system`/`-security`/`-sam`/`-ntds` against a mounted volume): parse hives/DIT from files.
+* **offline**: pass `LOCAL` plus the hive files to parse previously dumped artifacts.
 
 ## Commons
 
@@ -48,7 +48,7 @@ required positional argument format{.caption}
 
 ### Trust keys
 
-* `-trust-keys`: also dump trusted-domain-object (TDO) secrets and derive the inter-realm Kerberos keys (AES + RC4) for each trust direction — the material to forge inter-realm [trust tickets](https://www.thehacker.recipes/ad/movement/trusts).
+* `-trust-keys`: also dump trusted-domain-object (TDO) secrets and derive the inter-realm Kerberos keys (AES + RC4) for each trust direction, which is the material to forge inter-realm [trust tickets](https://www.thehacker.recipes/ad/movement/trusts).
 * `-just-trust-keys`: dump **only** the trust keys, skipping account secrets.
 
 ### Local / remote SAM & LSA

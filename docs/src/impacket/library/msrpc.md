@@ -24,4 +24,4 @@ dce = rpc.get_dce_rpc(); dce.connect(); dce.bind(scmr.MSRPC_UUID_SCMR)
 ```
 
 > [!TIP]
-> [rpcdump.py](../examples/rpcdump.py.md) and [rpcmap.py](../examples/rpcmap.py.md) enumerate which of these interfaces a target exposes — useful to spot coercion/relay surfaces.
+> [rpcdump.py](../examples/rpcdump.py.md) and [rpcmap.py](../examples/rpcmap.py.md) enumerate which of these interfaces a target exposes, useful to spot coercion/relay surfaces.

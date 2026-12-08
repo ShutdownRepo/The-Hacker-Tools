@@ -23,4 +23,4 @@ sambaPipe.py -so payload.so 'user:password@target'
 ```
 
 > [!TIP]
-> Requires a writable share and a vulnerable Samba (3.5.0–4.x pre-patch).
+> Requires a writable share and a vulnerable Samba (3.5.0 to 4.x, pre-patch).

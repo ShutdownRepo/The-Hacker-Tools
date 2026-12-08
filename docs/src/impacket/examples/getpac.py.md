@@ -9,7 +9,7 @@ category: impacket
 
 ## Usage
 
-* positional `credentials`: `domain/username[:password]` — valid credentials used to request the PAC.
+* positional `credentials`: `domain/username[:password]`, the valid credentials used to request the PAC.
 * `-targetUser USER`: the user whose PAC to retrieve.
 
 ```bash

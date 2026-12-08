@@ -5,7 +5,7 @@ category: impacket
 
 # filetime.py
 
-[filetime.py](https://github.com/fortra/impacket/blob/master/examples/filetime.py) queries and modifies the timestamps of a file or directory on a remote SMB share — creation, last-access, last-write and change times. This is a **timestomping** utility: it can copy timestamps from a reference file or set them explicitly, to make dropped files blend in.
+[filetime.py](https://github.com/fortra/impacket/blob/master/examples/filetime.py) queries and modifies the timestamps of a file or directory on a remote SMB share: creation, last-access, last-write and change times. This is a **timestomping** utility: it can copy timestamps from a reference file or set them explicitly, to make dropped files blend in.
 
 ## Common options
 

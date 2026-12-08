@@ -15,7 +15,7 @@ Whether a relay succeeds depends on **signing / channel binding** on the target 
 
 ## Listeners (servers)
 
-`ntlmrelayx.py` starts SMB, HTTP(S), WCF, RAW, RPC, WinRM, MSSQL and RDP servers by default. Each can be disabled (`--no-smb-server`, `--no-http-server`, …) and re-ported (`--smb-port`, `--http-port`, …).
+`ntlmrelayx.py` starts SMB, HTTP(S), WCF, RAW, RPC, WinRM, MSSQL and RDP servers by default. Each can be disabled (`--no-smb-server`, `--no-http-server` and so on) and re-ported (`--smb-port`, `--http-port` and so on).
 
 * `-ip`/`--interface-ip`: interface to bind the relay servers to.
 * `-6`/`--ipv6`: also listen on IPv6.
@@ -25,7 +25,7 @@ Whether a relay succeeds depends on **signing / channel binding** on the target 
 
 ## Targets
 
-* `-t`/`--target`: a single target as `IP`, `hostname` or URL (`smb://`, `ldap://`, `ldaps://`, `http://`, `mssql://`, …), optionally `domain\user@host:port`.
+* `-t`/`--target`: a single target as `IP`, `hostname` or URL (`smb://`, `ldap://`, `ldaps://`, `http://`, `mssql://` and so on), optionally `domain\user@host:port`.
 * `-tf FILE` (+ `-w` to watch the file for changes): a list of targets.
 * `--no-multirelay`, `--keep-relaying`, `-ra`/`--random`: multi-host relay behaviour.
 
@@ -80,4 +80,4 @@ ntlmrelayx.py -t http://adcs.domain.local/certsrv/certfnsh.asp --adcs --template
 ```
 
 > [!TIP]
-> `ntlmrelayx.py` is only the relaying engine; it is almost always paired with a **coercion** ([PetitPotam/MS-EFSR, PrinterBug/MS-RPRN, DFSCoerce, …](https://www.thehacker.recipes/ad/movement/mitm-and-coerced-authentications/coercions)) or **poisoning** (Responder/mitm6) technique to generate the authentications to relay. See [NTLM relay on The Hacker Recipes](https://www.thehacker.recipes/ad/movement/ntlm/relay) for the full methodology.
+> `ntlmrelayx.py` is only the relaying engine; it is almost always paired with a **coercion** ([PetitPotam/MS-EFSR, PrinterBug/MS-RPRN, DFSCoerce](https://www.thehacker.recipes/ad/movement/mitm-and-coerced-authentications/coercions)) or **poisoning** (Responder/mitm6) technique to generate the authentications to relay. See [NTLM relay on The Hacker Recipes](https://www.thehacker.recipes/ad/movement/ntlm/relay) for the full methodology.

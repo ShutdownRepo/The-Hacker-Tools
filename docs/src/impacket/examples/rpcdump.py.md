@@ -5,7 +5,7 @@ category: impacket
 
 # rpcdump.py
 
-[rpcdump.py](https://github.com/fortra/impacket/blob/master/examples/rpcdump.py) dumps a target's registered MSRPC endpoints from the Endpoint Mapper (MS-RPCE, port 135). The output reveals which RPC interfaces are reachable — useful to spot coercion surfaces (MS-RPRN/PrinterBug, MS-EFSR/PetitPotam, etc.).
+[rpcdump.py](https://github.com/fortra/impacket/blob/master/examples/rpcdump.py) dumps a target's registered MSRPC endpoints from the Endpoint Mapper (MS-RPCE, port 135). The output reveals which RPC interfaces are reachable, which helps spot coercion surfaces (MS-RPRN/PrinterBug, MS-EFSR/PetitPotam, etc.).
 
 ## Commons
 

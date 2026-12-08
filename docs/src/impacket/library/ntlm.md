@@ -11,7 +11,7 @@ category: impacket
 
 * **message structures**: `NTLMAuthNegotiate`, `NTLMAuthChallenge`, `NTLMAuthChallengeResponse`.
 * **response computation**: `computeResponseNTLMv2(...)`, `getNTLMSSPType1/Type3(...)`, and the negotiate **flags** (signing/sealing, MIC) that relay attacks manipulate (e.g. [CVE-2019-1040](https://www.thehacker.recipes/ad/movement/ntlm/relay) `--remove-mic`).
-* **hashing helpers**: `compute_lmhash`, `compute_nthash` (derive the NT hash from a password — the basis of pass-the-hash).
+* **hashing helpers**: `compute_lmhash`, `compute_nthash` (derive the NT hash from a password, the basis of pass-the-hash).
 
 ```python
 from impacket.ntlm import compute_nthash

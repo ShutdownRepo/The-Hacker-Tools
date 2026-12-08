@@ -13,7 +13,7 @@ category: impacket
 
 Key properties:
 
-* **No service, no binary on disk** — nothing is written except the (optional) output file.
+* **No service, no binary on disk**: nothing is written except the (optional) output file.
 * commands run as the **authenticated user** (not `SYSTEM`), in a new process each time.
 * it is not a true shell: each command spawns a fresh process, so stateful actions (`cd`, environment changes) are emulated client-side.
 

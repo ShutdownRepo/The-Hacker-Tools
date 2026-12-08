@@ -20,7 +20,7 @@ It provides a semi-interactive shell similar to wmiexec.py and dcomexec.py, but 
 
 ## Theory
 
-`smbexec.py` works over **SMB** (TCP 445). For each command, it creates a Windows service (via the [Service Control Manager](https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager), MS-SCMR) whose binary path is a `cmd.exe /Q /c` one-liner that runs the command and redirects the output to a file. The output is then read back (from a share on the target, or from a local SMB server). Unlike [psexec.py](psexec.py.md), **no executable is dropped on disk** — but a service is still created per command (Windows event ID `7045`), and the shell runs as **`NT AUTHORITY\SYSTEM`**.
+`smbexec.py` works over **SMB** (TCP 445). For each command, it creates a Windows service (via the [Service Control Manager](https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager), MS-SCMR) whose binary path is a `cmd.exe /Q /c` one-liner that runs the command and redirects the output to a file. The output is then read back (from a share on the target, or from a local SMB server). Unlike [psexec.py](psexec.py.md), **no executable is dropped on disk**, but a service is still created per command (Windows event ID `7045`), and the shell runs as **`NT AUTHORITY\SYSTEM`**.
 
 ## Commons
 

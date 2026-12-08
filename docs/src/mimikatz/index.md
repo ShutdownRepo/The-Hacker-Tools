@@ -10,4 +10,4 @@ category: mimikatz
 Most credential-related techniques are covered in depth in [The Hacker Recipes](https://www.thehacker.recipes). Mimikatz is pre-installed in [Exegol](https://exegol.rtfd.io).
 
 > [!TIP]
-> Commands are invoked as `module::command` (e.g. `sekurlsa::logonpasswords`). Many require elevated (`SYSTEM` or debug) privileges — see [`privilege::debug`](modules/privilege/debug.md) and [`token::elevate`](modules/token/elevate.md).
+> Commands are invoked as `module::command` (e.g. `sekurlsa::logonpasswords`). Many require elevated (`SYSTEM` or debug) privileges; see [`privilege::debug`](modules/privilege/debug.md) and [`token::elevate`](modules/token/elevate.md).

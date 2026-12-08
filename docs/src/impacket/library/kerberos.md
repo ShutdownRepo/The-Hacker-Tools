@@ -11,7 +11,7 @@ Impacket's Kerberos implementation lives under `impacket.krb5`. It covers the pr
 
 * **ticket requests**: `getKerberosTGT(...)` and `getKerberosTGS(...)` in `kerberosv5` ([getTGT.py](../examples/gettgt.py.md), [getST.py](../examples/getst.py.md)), including S4U2self/S4U2proxy for delegation abuses.
 * **ccache / keytab**: `ccache.CCache` reads/writes the Unix credential cache (`KRB5CCNAME`); `keytab.Keytab` parses keytabs. Conversion to/from Windows **kirbi** is done by [ticketConverter.py](../examples/ticketconverter.py.md).
-* **PAC**: `pac` builds and parses the Privilege Attribute Certificate — the structure forged by [ticketer.py](../examples/ticketer.py.md) (golden/silver/sapphire) and inspected by [describeTicket.py](../examples/describeticket.py.md).
+* **PAC**: `pac` builds and parses the Privilege Attribute Certificate, the structure forged by [ticketer.py](../examples/ticketer.py.md) (golden/silver/sapphire) and inspected by [describeTicket.py](../examples/describeticket.py.md).
 * **crypto**: `crypto` provides the RC4/AES key derivation used across pass-the-key, overpass-the-hash and ticket forging.
 
 ```python

@@ -5,7 +5,7 @@ category: mimikatz
 
 # ngc 🛠️
 
-The `ngc` (Next Generation Cryptography) module targets [Windows Hello / NGC](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/) credentials — the PIN/biometric-protected keys used by Windows Hello for Business. It is marked *kiwi use only* (experimental) upstream.
+The `ngc` (Next Generation Cryptography) module targets [Windows Hello / NGC](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/) credentials, the PIN or biometric-protected keys used by Windows Hello for Business. It is marked *kiwi use only* (experimental) upstream.
 
 Available commands:
 

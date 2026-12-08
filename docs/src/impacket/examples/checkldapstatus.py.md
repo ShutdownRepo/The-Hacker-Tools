@@ -23,4 +23,4 @@ CheckLDAPStatus.py -domain "DOMAIN.LOCAL" "DOMAIN/user:password"
 ```
 
 > [!TIP]
-> If signing is not enforced (LDAP) or channel binding is not required (LDAPS), relaying to LDAP is on the table — see [NTLM relay on The Hacker Recipes](https://www.thehacker.recipes/ad/movement/ntlm/relay).
+> If signing is not enforced (LDAP) or channel binding is not required (LDAPS), relaying to LDAP is possible; see [NTLM relay on The Hacker Recipes](https://www.thehacker.recipes/ad/movement/ntlm/relay).
