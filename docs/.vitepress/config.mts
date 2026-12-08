@@ -50,7 +50,7 @@ export default defineConfig({
         },
         nav: [
             { text: 'Recipes', link: 'https://thehacker.recipes/' },
-            { text: 'Exegol', link: 'https://exegol.readthedocs.io/en/latest/' },
+            { text: 'Exegol', link: 'https://docs.exegol.com/' },
         ],
         outline: "deep",
         sidebar: [
@@ -1254,7 +1254,7 @@ export default defineConfig({
             },
             {
                 "text": "BloodHound",
-                "link": "https://bloodhound.readthedocs.io/"
+                "link": "https://bloodhound.specterops.io/get-started/introduction"
             },
             {
                 "text": "Rubeus",
@@ -1262,11 +1262,7 @@ export default defineConfig({
             },
             {
                 "text": "Exegol",
-                "link": "https://exegol.readthedocs.io/"
-            },
-            {
-                "text": "PowerSploit",
-                "link": "https://powersploit.readthedocs.io"
+                "link": "https://docs.exegol.com/"
             },
             {
                 "text": "Hashcat",

@@ -7,7 +7,7 @@ category: impacket
 
 [Impacket](https://github.com/fortra/impacket) is a collection of Python classes for working with network protocols. It provides low-level, programmatic access to packets and, for several protocols (SMB1-3, MSRPC, Kerberos, LDAP, TDS/MSSQL, etc.), to the protocol implementation itself. On top of this library ships a large set of **example scripts** that are, in practice, some of the most widely used tools in Active Directory and Windows network attacks.
 
-Impacket is maintained by [Fortra](https://github.com/fortra/impacket) (formerly SecureAuth). It is pre-installed in [Exegol](https://exegol.rtfd.io).
+Impacket is maintained by [Fortra](https://github.com/fortra/impacket) (formerly SecureAuth). It is pre-installed in [Exegol](https://docs.exegol.com).
 
 > [!TIP]
 > This section documents the **example scripts** (see the sidebar), each on its own page, and gives an overview of the **library** modules. The script pages are verified against the current `fortra/impacket` master branch.
