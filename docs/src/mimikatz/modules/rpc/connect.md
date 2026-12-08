@@ -62,7 +62,7 @@ mimikatz # *hostname
 DC.hacklab.local (DC)
 ```
 
-The [mimikat](http://mimikatz.py)​[z.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/mimikatz.py) from Impacket can also be used to connect to it.
+The [mimikat](http://mimikatz.py)​[z.py](https://github.com/fortra/impacket/blob/master/examples/mimikatz.py) from Impacket can also be used to connect to it.
 
 ::: tabs
 

@@ -11,6 +11,7 @@ category: impacket
 
 <!--@include: ./_auth-options.md-->
 
+
 ## Specificities
 
 The positional `account` is used to authenticate to the DC.

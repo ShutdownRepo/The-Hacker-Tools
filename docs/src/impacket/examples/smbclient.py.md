@@ -5,29 +5,24 @@ category: impacket
 
 # smbclient.py
 
-[smbclient.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/smbclient.py) can be used to explore remote SMB shares interactively.
+[smbclient.py](https://github.com/fortra/impacket/blob/master/examples/smbclient.py) can be used to explore remote SMB shares interactively.
 
 ## Commons
 
-It has the following generic command line arguments, similar to many other tools:
-
-* required positional argument: `[[domain/]username[:password]@]<targetName or address>` or `LOCAL` if the user wants to parse a local file (e.g. `domain.local/user@dc01`, `domain/user:password@10.10.0.1`).
+The required positional argument is `[[domain/]username[:password]@]<targetName or address>` (e.g. `domain.local/user@dc01`, `domain/user:password@10.10.0.1`).
 
 ![](assets/impacket-positional-arg-with-target.png)
 required positional argument format{.caption}
 
-* `-hashes`: the LM and/or NT hash to use for a [pass-the-hash](https://www.thehacker.recipes/ad/movement/ntlm/pth) (NTLM). The format is as follows: `[LMhash]:NThash` (the LM hash is optional, the NT hash must be prepended with a colon (`:`).
-* `-aesKey`: the AES128 or AES256 hexadecimal long-term key to use for a [pass-the-key](https://www.thehacker.recipes/ad/movement/kerberos/ptk) authentication (Kerberos).
-* `-k`: this flag must be set when authenticating using Kerberos. The utility will try to grab credentials from a Ccache file which path must be set in the `KRB5CCNAME` environment variable. In this case, the utility will do [pass-the-cache](https://www.thehacker.recipes/ad/movement/kerberos/ptc). If valid credentials cannot be found or if the `KRB5CCNAME` variable is not or wrongly set, the utility will use the password specified in the positional argument for plaintext Kerberos authentication, or the NT hash (i.e. RC4 long-term key) in the `-hashes` argument for [overpass-the-hash](https://www.thehacker.recipes/ad/movement/kerberos/opth). A Kirbi file could also be converted to a Ccache file using [ticketConverter.py](ticketconverter.py.md) in order to be used by the utility (indirect [pass-the-ticket](https://www.thehacker.recipes/ad/movement/kerberos/ptt)).
-* `-no-pass`: this flag must be set when an empty password will by used, or no password at all. Without this flag, the user will be prompted for a password when running the utility. This flag is especially useful when using `-k`.
-* `-dc-ip`: IP address of the domain controller. If omitted, the positional argument's domain part will be used (it must be a Fully-Qualified-Domain-Name (FQDN) though).
-* `-debug`: with this flag set, the utility will be more verbose and will possibly print useful information for debug purposes. With this flag set, the utility will also print tracebacks.
+<!--@include: ./_auth-options.md-->
 
 ## Specificities
 
-* `-target-ip`: IP adress of the target machine. If omitted, the positional argument's target part will be used. This argument is useful when NetBIOS name resolution request fail.
-* `-port`: remote TCP port the utility must connect to. By default, the port is set to 445 since SMB is the protocol used.
-* `-file`: input file with commands to execute in the mini shell name of the SMB share to search GPP passwords in. By default, this is set to `SYSVOL`.
+* `-target-ip`: IP address of the target machine. If omitted, the positional argument's target part is used. Useful when NetBIOS name resolution fails.
+* `-port`: remote TCP port to connect to. Defaults to `445` (SMB).
+* `-inputfile FILE`: a file of mini-shell commands to execute non-interactively.
+* `-outputfile FILE`: log the mini-shell actions to a file.
+* `-dfs-follow`: automatically follow DFS links by opening new SMB connections to the referral servers. Disabled by default for OPSEC reasons (can also be toggled at runtime with the `dfs_mode` mini-shell command).
 
 ```bash
 # (usage example on a domain controller)

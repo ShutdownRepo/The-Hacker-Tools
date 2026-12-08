@@ -11,6 +11,8 @@ category: impacket
 
 <!--@include: ./_auth-options.md-->
 
+<!--@include: ./_ldap-options.md-->
+
 ## Specificities
 
 The authenticated principal is the positional `domain.local/username[:password]`. The two sides of an ACE are a **principal** (who the right is granted to) and a **target** (the object whose DACL is edited), each selectable by name, SID or DN:

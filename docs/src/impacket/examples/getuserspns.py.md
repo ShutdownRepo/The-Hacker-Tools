@@ -5,43 +5,45 @@ category: impacket
 
 # GetUserSPNs.py
 
-[GetUserSPNs.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/GetUserSPNs.py) can be used to obtain a password hash for user accounts that have an SPN (service principal name). If an SPN is set on a user account it is possible to request a Service Ticket for this account and attempt to crack it in order to retrieve the user password. This attack is named [Kerberoast](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast). This script can also be used for [Kerberoast without preauthentication](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast#kerberoast-w-o-pre-authentication).
+[GetUserSPNs.py](https://github.com/fortra/impacket/blob/master/examples/GetUserSPNs.py) can be used to obtain a password hash for accounts that have an SPN (Service Principal Name). If an SPN is set on an account it is possible to request a Service Ticket for it and attempt to crack it offline to retrieve the account's password. This attack is named [Kerberoast](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast). The script also supports [Kerberoasting without preauthentication](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast#kerberoast-w-o-pre-authentication).
 
 ## Commons
 
-It has the following generic command line arguments, similar to many other tools:
-
-* required positional argument: `[domain/]username[:password]` (e.g. `domain.local/user`, `domain/user:password`).
+The required positional argument is `domain[/username[:password]]`.
 
 ![](assets/getuserspns.png)
 
-* `-hashes`: the LM and/or NT hash to use for a (NTLM). The format is as follows: `[LMhash]:NThash` (the LM hash is optional, the NT hash must be prepended with a colon (`:`).
-* `-aesKey`: the AES128 or AES256 hexadecimal long-term key to use for a authentication (Kerberos).
-* `-k`: this flag must be set when authenticating using Kerberos. The utility will try to grab credentials from a Ccache file which path must be set in the `KRB5CCNAME` environment variable. In this case, the utility will do . If valid credentials cannot be found or if the `KRB5CCNAME` variable is not or wrongly set, the utility will use the password specified in the positional argument for plaintext Kerberos authentication, or the NT hash (i.e. RC4 long-term key) in the `-hashes` argument for . A Kirbi file could also be converted to a Ccache file using in order to be used by the utility (indirect ).
-* `-no-pass`: this flag must be set when an empty password will by used, or no password at all. Without this flag, the user will be prompted for a password when running the utility. This flag is especially useful when using `-k`.
-* `-dc-ip`: IP address of the domain controller. If omitted, the positional argument's domain part will be used (in that case, it must be a Fully-Qualified-Domain-Name (FQDN)).
-* `-debug`: with this flag set, the utility will be more verbose and will possibly print useful information for debug purposes. With this flag set, the utility will also print tracebacks.
-* `-ts`: with this flag set, the utility will prepend all output with a timestamp.
+<!--@include: ./_auth-options.md-->
+
+<!--@include: ./_ldap-options.md-->
 
 ## Specificities
 
-It also has the following specific command line arguments:
-
-* `-request`: the script will retrieve the crackable hash. Without this option, the script will just output vulnerable accounts by identifying the user accounts with an SPN, without actually requesting the TGS.
-* `-usersfile`: a file with usernames to test. One username per line must be specified (just the username, no domain needed).
-* `-outputfile`: the file name to write the retrieved hashed values in. Without this option set, the values will be printed.
-* `-request-user`: requests a Service Ticket for the SPN associated to the specified user (just the username, no domain needed). This allows to target a single specific account instead of targetting a list of user, either obtained dynamically or supplied with the `-usersfile` option.
-* `-save`: saves the requested Service Ticket on the disk, in the `.ccache` format. Useful for [Pass the cache](https://www.thehacker.recipes/ad/movement/kerberos/ptc) attack. This option enables `-request` as well.
-* `-target-domain`: allows to specify the domain of the targeted user accounts. It is useful if these accounts are in another domain or forest and the attack is run across a trust. If omitted, the domain specified in the positional argument will be used.
-* `-no-preauth`: this option can be used to indicate a user vulnerable to [ASREProast](https://www.thehacker.recipes/ad/movement/kerberos/asreproast), to conduct an [Kerberoast without preauthentication](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast#kerberoast-w-o-pre-authentication) attack.
+* `-request`: request the Service Tickets and output the crackable hashes. Without it, the script only lists the vulnerable accounts (those with an SPN) without requesting any TGS.
+* `-request-user USER`: request the TGS for the SPN of a single specified user (username only, no domain).
+* `-request-machine MACHINE$`: request the TGS for the SPN of a single machine account.
+* `-usersfile FILE`: a file of usernames to target, one per line (username only).
+* `-outputfile FILE`: write the hashes to a file (JtR/hashcat format). Auto-enables `-request`.
+* `-save`: save each requested ticket to disk as `<username>.ccache`. Auto-enables `-request`. Useful for [pass-the-ticket](https://www.thehacker.recipes/ad/movement/kerberos/ptt).
+* `-target-domain DOMAIN`: query/request in a different domain than the user's, allowing Kerberoasting across trusts.
+* `-no-preauth USER`: use an account that does not require preauthentication to obtain the Service Ticket through the AS exchange, enabling [Kerberoast without preauthentication](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast#kerberoast-w-o-pre-authentication).
+* `-no-rc4`: do not force RC4-HMAC for the TGT. Useful to avoid downgrade-detection, and to retrieve AES tickets.
+* `-stealth`: remove the `(servicePrincipalName=*)` filter from the LDAP query for added stealth (heavier on large domains).
+* `-machine-only`: query for machine accounts only (`objectCategory=computer`).
 
 ```bash
-# with a password
-GetUserSPNs.py -outputfile kerberoastables.txt -dc-ip $KeyDistributionCenter 'DOMAIN/USER:Password'
+# List kerberoastable accounts (no ticket requested)
+GetUserSPNs.py -dc-ip "$DC_IP" "DOMAIN/user:password"
 
-# with an NT hash
-GetUserSPNs.py -outputfile kerberoastables.txt -hashes 'LMhash:NThash' -dc-ip $KeyDistributionCenter 'DOMAIN/USER'
+# Request and save the crackable hashes (password auth)
+GetUserSPNs.py -request -outputfile kerberoastables.txt -dc-ip "$DC_IP" "DOMAIN/user:password"
 
-# Kerberoast without preauthentication
-GetUserSPNs.py -no-preauth "bobby" -usersfile "services.txt" -dc-host "DC_IP_or_HOST" "DOMAIN.LOCAL"/
+# Pass-the-hash
+GetUserSPNs.py -request -outputfile kerberoastables.txt -hashes "LMhash:NThash" -dc-ip "$DC_IP" "DOMAIN/user"
+
+# Kerberoasting without preauthentication (no credentials needed)
+GetUserSPNs.py -no-preauth "vulnerable_user" -usersfile targets.txt -dc-host "$DC_HOST" "DOMAIN.LOCAL/"
 ```
+
+> [!TIP]
+> Target the hashes to [hashcat](https://tools.thehacker.recipes/hashcat) mode `13100` (RC4 TGS-REP) or `19700`/`19600` for AES. See [Kerberoast on The Hacker Recipes](https://www.thehacker.recipes/ad/movement/kerberos/kerberoast).

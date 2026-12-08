@@ -11,6 +11,8 @@ category: impacket
 
 <!--@include: ./_auth-options.md-->
 
+<!--@include: ./_ldap-options.md-->
+
 ## Specificities
 
 The authenticated principal is the positional `domain.local/username[:password]`.

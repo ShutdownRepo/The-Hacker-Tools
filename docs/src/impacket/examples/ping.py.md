@@ -5,7 +5,7 @@ category: impacket
 
 # ping.py
 
-[ping.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/ping.py) allows to do an ICMP ping to an IPv4 address from the specified IPv4 interface. Sufficient rights are needed on the machine to open a raw socket.
+[ping.py](https://github.com/fortra/impacket/blob/master/examples/ping.py) allows to do an ICMP ping to an IPv4 address from the specified IPv4 interface. Sufficient rights are needed on the machine to open a raw socket.
 
 ## Specificities
 

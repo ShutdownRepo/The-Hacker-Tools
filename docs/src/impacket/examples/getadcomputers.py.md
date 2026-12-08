@@ -11,6 +11,8 @@ category: impacket
 
 <!--@include: ./_auth-options.md-->
 
+<!--@include: ./_ldap-options.md-->
+
 ## Specificities
 
 The positional argument is `domain[/username[:password]]`.

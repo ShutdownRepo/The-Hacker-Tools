@@ -5,7 +5,7 @@ category: impacket
 
 # goldenPac.py
 
-[goldenPac.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/goldenPac.py) is an exploitation script for the [CVE-2014-6324](https://www.thehacker.recipes/ad/movement/kerberos/forged-tickets#ms14-068-cve-2014-6324) ([MS14-068](https://docs.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-068)). If the domain controller is vulnerable, it is possible to forge a [Golden Ticket](https://www.thehacker.recipes/ad/movement/kerberos/forged-tickets#ms14-068-cve-2014-6324) without knowing the `krbtgt` hash by bypassing the PAC signature verification.
+[goldenPac.py](https://github.com/fortra/impacket/blob/master/examples/goldenPac.py) is an exploitation script for the [CVE-2014-6324](https://www.thehacker.recipes/ad/movement/kerberos/forged-tickets#ms14-068-cve-2014-6324) ([MS14-068](https://docs.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-068)). If the domain controller is vulnerable, it is possible to forge a [Golden Ticket](https://www.thehacker.recipes/ad/movement/kerberos/forged-tickets#ms14-068-cve-2014-6324) without knowing the `krbtgt` hash by bypassing the PAC signature verification.
 
 Because it is a Kerberos attack, the remote target and the domain MUST be specified with the FQDN and the attacker machine MUST be time synced with the domain controller.
 

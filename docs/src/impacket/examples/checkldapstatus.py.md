@@ -11,6 +11,7 @@ category: impacket
 
 <!--@include: ./_auth-options.md-->
 
+
 ## Specificities
 
 * `-domain`: the domain name to enumerate (its DCs are discovered and probed).
