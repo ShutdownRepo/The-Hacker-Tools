@@ -3,7 +3,7 @@ authors: ShutdownRepo, adamcysec
 category: impacket
 ---
 
-# 🛠️ Impacket
+# Impacket
 
 ## Setup
 

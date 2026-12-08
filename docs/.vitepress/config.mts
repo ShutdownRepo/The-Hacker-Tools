@@ -22,6 +22,8 @@ export default defineConfig({
         ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/favicon-32x32.png' }],
         ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/images/favicon-16x16.png' }],
         ['link', { rel: 'manifest', href: '/images/site.webmanifest' }],
+        ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-211RDJSM3Y' }],
+        ['script', {}, "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-211RDJSM3Y');" ]
     ],
     transformHead: ({ pageData }) => {
         const pageTitle = pageData.title ? `${pageData.title} | The Hacker Tools` : 'The Hacker Tools';
@@ -889,7 +891,7 @@ export default defineConfig({
                 "collapsed": false
             },
             {
-                "text": "🛠️ Impacket",
+                "text": "Impacket",
                 "link": "/impacket/index.md",
                 "items": [
                     {
@@ -1142,8 +1144,8 @@ export default defineConfig({
                 "collapsed": false
             },
             {
-                "text": "CrackMapExec",
-                "link": "https://wiki.porchetta.industries/"
+                "text": "NetExec",
+                "link": "https://www.netexec.wiki/"
             },
             {
                 "text": "BloodHound",
