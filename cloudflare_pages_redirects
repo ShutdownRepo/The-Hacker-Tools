@@ -1,0 +1,4 @@
+# https://developers.cloudflare.com/pages/configuration/redirects/
+# [source]  [destination]   [code?]
+
+# Every GitBook URL maps 1:1 to the VitePress build, so no redirects are needed yet.
