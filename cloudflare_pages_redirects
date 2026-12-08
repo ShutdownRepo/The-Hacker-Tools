@@ -1,0 +1,14 @@
+# https://developers.cloudflare.com/pages/configuration/redirects/
+# [source]  [destination]   [code?]
+
+# GitBook URLs map 1:1 to the VitePress build, except the renamed pages below.
+
+# Static redirects
+/mimikatz/modules/service/undefined   /mimikatz/modules/service/minus   301
+/mimikatz/modules/service/+   /mimikatz/modules/service/plus   301
+/mimikatz/modules/service/%2B   /mimikatz/modules/service/plus   301
+
+# Impacket scripts removed/renamed upstream (fortra/impacket)
+/impacket/examples/smbpasswd.py   /impacket/examples/changepasswd.py   301
+/impacket/examples/smbrelayx.py   /impacket/examples/ntlmrelayx.py   301
+/impacket/examples/nmapanswermachine.py   /impacket/examples   301
