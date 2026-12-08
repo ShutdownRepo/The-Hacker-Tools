@@ -7,7 +7,7 @@
         You found a dead link: <a class="deadlink">{{ $route.path }}</a>
     </blockquote>
     <blockquote class="quote">
-        Please <a href="https://github.com/ShutdownRepo/The-Hacker-Tools/issues" target="_blank" rel="noopener noreferrer">let us know</a> so we can fix it.</blockquote>
+        Please <a href="https://github.com/The-Hacker-Recipes/The-Hacker-Tools/issues" target="_blank" rel="noopener noreferrer">let us know</a> so we can fix it.</blockquote>
     <div class="action">
         <a class="home_button" href="/" aria-label="go to home">Home</a>
     </div>

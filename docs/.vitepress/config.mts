@@ -1285,12 +1285,12 @@ export default defineConfig({
             }
         ],
         socialLinks: [
-            { icon: 'github', link: 'https://github.com/ShutdownRepo/The-Hacker-Tools' },
+            { icon: 'github', link: 'https://github.com/The-Hacker-Recipes/The-Hacker-Tools' },
 
         ],
         editLink: {
             text: "Contribute to this page",
-            pattern: 'https://github.com/ShutdownRepo/The-Hacker-Tools/edit/master/docs/src/:path'
+            pattern: 'https://github.com/The-Hacker-Recipes/The-Hacker-Tools/edit/main/docs/src/:path'
         }
     },
     markdown: {
