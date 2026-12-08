@@ -182,6 +182,14 @@ export default defineConfig({
                                         "link": "/mimikatz/modules/dpapi/masterkey.md"
                                     },
                                     {
+                                        "text": "citrix",
+                                        "link": "/mimikatz/modules/dpapi/citrix.md"
+                                    },
+                                    {
+                                        "text": "masterkeys",
+                                        "link": "/mimikatz/modules/dpapi/masterkeys.md"
+                                    },
+                                    {
                                         "text": "protect",
                                         "link": "/mimikatz/modules/dpapi/protect.md"
                                     },
@@ -266,6 +274,14 @@ export default defineConfig({
                                     {
                                         "text": "ptt",
                                         "link": "/mimikatz/modules/kerberos/ptt.md"
+                                    },
+                                    {
+                                        "text": "decrypt",
+                                        "link": "/mimikatz/modules/kerberos/decrypt.md"
+                                    },
+                                    {
+                                        "text": "pacinfo",
+                                        "link": "/mimikatz/modules/kerberos/pacinfo.md"
                                     },
                                     {
                                         "text": "purge",
@@ -422,6 +438,14 @@ export default defineConfig({
                                         "link": "/mimikatz/modules/misc/skeleton.md"
                                     },
                                     {
+                                        "text": "citrix",
+                                        "link": "/mimikatz/modules/misc/citrix.md"
+                                    },
+                                    {
+                                        "text": "djoin",
+                                        "link": "/mimikatz/modules/misc/djoin.md"
+                                    },
+                                    {
                                         "text": "spooler",
                                         "link": "/mimikatz/modules/misc/spooler.md"
                                     },
@@ -494,6 +518,10 @@ export default defineConfig({
                                     }
                                 ],
                                 "collapsed": true
+                            },
+                            {
+                                "text": "ngc 🛠️",
+                                "link": "/mimikatz/modules/ngc/index.md"
                             },
                             {
                                 "text": "privilege",
@@ -722,6 +750,14 @@ export default defineConfig({
                                     {
                                         "text": "start",
                                         "link": "/mimikatz/modules/service/start.md"
+                                    },
+                                    {
+                                        "text": "list",
+                                        "link": "/mimikatz/modules/service/list.md"
+                                    },
+                                    {
+                                        "text": "me",
+                                        "link": "/mimikatz/modules/service/me.md"
                                     },
                                     {
                                         "text": "stop",

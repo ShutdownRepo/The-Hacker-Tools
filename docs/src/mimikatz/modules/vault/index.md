@@ -5,4 +5,4 @@ category: mimikatz
 
 # vault
 
-This module of Mimikatz interacts with the [Windows Credentials Vault](https://support.microsoft.com/en-us/windows/accessing-credential-manager-1b5c916a-6a16-889f-8581-fc16e8165ac0). DPAPI is a better alternative option for getting the same results.
+The `vault` module reads secrets from the Windows Vault / Credential Manager: stored credentials (`cred`) and vault entries (`list`). See [Windows Credential Manager dumping](https://www.thehacker.recipes/ad/movement/credentials/dumping/windows-credential-manager).

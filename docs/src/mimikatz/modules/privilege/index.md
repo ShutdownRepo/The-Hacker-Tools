@@ -5,4 +5,4 @@ category: mimikatz
 
 # privilege
 
-This module provides some functionalities to manipulate privileges on mimikatz process. The function used is [RtlAdjustPrivilege](https://www.pinvoke.net/default.aspx/ntdll/RtlAdjustPrivilege.html). This link from MSDN can provide more information for the Privilege Constants.&#x20;
+The `privilege` module enables (or manipulates) the privileges of the current Mimikatz process token. The most frequently used command is [`privilege::debug`](debug.md), which enables `SeDebugPrivilege` — a prerequisite for most memory-reading operations such as [`sekurlsa`](../sekurlsa/index.md).
