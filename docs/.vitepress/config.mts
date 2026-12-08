@@ -12,6 +12,7 @@ export default defineConfig({
     description: "The Hacker Tools is aimed at documenting and giving tips & tricks on common infosec tools",
     cleanUrls: true,
     lastUpdated: true,
+    srcExclude: ['**/_*.md'], // markdown partials included via <!--@include--> are not pages
     sitemap: {
         hostname: 'https://tools.thehacker.recipes'
     },
@@ -934,12 +935,48 @@ export default defineConfig({
                                 "link": "/impacket/examples/atexec.py.md"
                             },
                             {
+                                "text": "attrib.py",
+                                "link": "/impacket/examples/attrib.py.md"
+                            },
+                            {
+                                "text": "badsuccessor.py",
+                                "link": "/impacket/examples/badsuccessor.py.md"
+                            },
+                            {
+                                "text": "changepasswd.py",
+                                "link": "/impacket/examples/changepasswd.py.md"
+                            },
+                            {
+                                "text": "CheckLDAPStatus.py",
+                                "link": "/impacket/examples/checkldapstatus.py.md"
+                            },
+                            {
+                                "text": "checkMSSQLStatus.py",
+                                "link": "/impacket/examples/checkmssqlstatus.py.md"
+                            },
+                            {
+                                "text": "dacledit.py",
+                                "link": "/impacket/examples/dacledit.py.md"
+                            },
+                            {
                                 "text": "dcomexec.py",
                                 "link": "/impacket/examples/dcomexec.py.md"
                             },
                             {
+                                "text": "describeTicket.py",
+                                "link": "/impacket/examples/describeticket.py.md"
+                            },
+                            {
                                 "text": "dpapi.py",
                                 "link": "/impacket/examples/dpapi.py.md"
+                            },
+                            {
+                                "text": "dpapidump.py",
+                                "link": "/impacket/examples/dpapidump.py.md"
+                            },
+                            {
+                                "text": "DumpNTLMInfo.py",
+                                "link": "/impacket/examples/dumpntlminfo.py.md"
                             },
                             {
                                 "text": "esentutl.py",
@@ -950,8 +987,20 @@ export default defineConfig({
                                 "link": "/impacket/examples/exchanger.py.md"
                             },
                             {
+                                "text": "filetime.py",
+                                "link": "/impacket/examples/filetime.py.md"
+                            },
+                            {
                                 "text": "findDelegation.py",
                                 "link": "/impacket/examples/finddelegation.py.md"
+                            },
+                            {
+                                "text": "Get-GPPPassword.py",
+                                "link": "/impacket/examples/get-gpppassword.py.md"
+                            },
+                            {
+                                "text": "GetADComputers.py",
+                                "link": "/impacket/examples/getadcomputers.py.md"
                             },
                             {
                                 "text": "GetADUsers.py",
@@ -962,8 +1011,8 @@ export default defineConfig({
                                 "link": "/impacket/examples/getarch.py.md"
                             },
                             {
-                                "text": "Get-GPPPassword.py",
-                                "link": "/impacket/examples/get-gpppassword.py.md"
+                                "text": "GetLAPSPassword.py",
+                                "link": "/impacket/examples/getlapspassword.py.md"
                             },
                             {
                                 "text": "GetNPUsers.py",
@@ -994,12 +1043,20 @@ export default defineConfig({
                                 "link": "/impacket/examples/karmasmb.py.md"
                             },
                             {
+                                "text": "keylistattack.py",
+                                "link": "/impacket/examples/keylistattack.py.md"
+                            },
+                            {
                                 "text": "kintercept.py",
                                 "link": "/impacket/examples/kintercept.py.md"
                             },
                             {
                                 "text": "lookupsid.py",
                                 "link": "/impacket/examples/lookupsid.py.md"
+                            },
+                            {
+                                "text": "machine_role.py",
+                                "link": "/impacket/examples/machine_role.py.md"
                             },
                             {
                                 "text": "mimikatz.py",
@@ -1018,12 +1075,12 @@ export default defineConfig({
                                 "link": "/impacket/examples/mssqlinstance.py.md"
                             },
                             {
-                                "text": "netview.py",
-                                "link": "/impacket/examples/netview.py.md"
+                                "text": "net.py",
+                                "link": "/impacket/examples/net.py.md"
                             },
                             {
-                                "text": "nmapAnswerMachine.py",
-                                "link": "/impacket/examples/nmapanswermachine.py.md"
+                                "text": "netview.py",
+                                "link": "/impacket/examples/netview.py.md"
                             },
                             {
                                 "text": "ntfs-read.py",
@@ -1032,6 +1089,10 @@ export default defineConfig({
                             {
                                 "text": "ntlmrelayx.py",
                                 "link": "/impacket/examples/ntlmrelayx.py.md"
+                            },
+                            {
+                                "text": "owneredit.py",
+                                "link": "/impacket/examples/owneredit.py.md"
                             },
                             {
                                 "text": "ping.py",
@@ -1050,6 +1111,10 @@ export default defineConfig({
                                 "link": "/impacket/examples/raisechild.py.md"
                             },
                             {
+                                "text": "rbcd.py",
+                                "link": "/impacket/examples/rbcd.py.md"
+                            },
+                            {
                                 "text": "rdp_check.py",
                                 "link": "/impacket/examples/rdp_check.py.md"
                             },
@@ -1062,6 +1127,10 @@ export default defineConfig({
                                 "link": "/impacket/examples/registry-read.py.md"
                             },
                             {
+                                "text": "regsecrets.py",
+                                "link": "/impacket/examples/regsecrets.py.md"
+                            },
+                            {
                                 "text": "rpcdump.py",
                                 "link": "/impacket/examples/rpcdump.py.md"
                             },
@@ -1072,6 +1141,10 @@ export default defineConfig({
                             {
                                 "text": "sambaPipe.py",
                                 "link": "/impacket/examples/sambapipe.py.md"
+                            },
+                            {
+                                "text": "samedit.py",
+                                "link": "/impacket/examples/samedit.py.md"
                             },
                             {
                                 "text": "samrdump.py",
@@ -1092,14 +1165,6 @@ export default defineConfig({
                             {
                                 "text": "smbexec.py",
                                 "link": "/impacket/examples/smbexec.py.md"
-                            },
-                            {
-                                "text": "smbpasswd.py",
-                                "link": "/impacket/examples/smbpasswd.py.md"
-                            },
-                            {
-                                "text": "smbrelayx.py",
-                                "link": "/impacket/examples/smbrelayx.py.md"
                             },
                             {
                                 "text": "smbserver.py",
@@ -1124,6 +1189,10 @@ export default defineConfig({
                             {
                                 "text": "ticketer.py",
                                 "link": "/impacket/examples/ticketer.py.md"
+                            },
+                            {
+                                "text": "tstool.py",
+                                "link": "/impacket/examples/tstool.py.md"
                             },
                             {
                                 "text": "wmiexec.py",
