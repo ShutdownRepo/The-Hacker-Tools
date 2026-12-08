@@ -18,49 +18,28 @@ It provides a semi-interactive shell similar to wmiexec.py and dcomexec.py, but 
 > - **Service Control Manager (SCM) accessible**
 >   The authenticated user must be allowed to remotely create/start/delete services (default for local admin)
 
+## Theory
+
+`smbexec.py` works over **SMB** (TCP 445). For each command, it creates a Windows service (via the [Service Control Manager](https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager), MS-SCMR) whose binary path is a `cmd.exe /Q /c` one-liner that runs the command and redirects the output to a file. The output is then read back (from a share on the target, or from a local SMB server). Unlike [psexec.py](psexec.py.md), **no executable is dropped on disk** — but a service is still created per command (Windows event ID `7045`), and the shell runs as **`NT AUTHORITY\SYSTEM`**.
+
 ## Commons
 
-It has the following generic command line arguments, similar to other Impacket tools:
-
-* required positional argument:  
-  `[[domain/]username[:password]@]<targetName or address>`  
-  Examples:  
-  - `domain.local/user@dc01`  
-  - `domain/user:password@10.10.0.1`
+The required positional argument is `[[domain/]username[:password]@]<targetName or address>` (e.g. `domain.local/user@dc01`, `domain/user:password@10.10.0.1`).
 
 ![](assets/impacket-positional-arg-with-target.png)
 
-* `-hashes`: the LM and/or NT hash to use for a [pass-the-hash](https://www.thehacker.recipes/ad/movement/ntlm/pth).  
-  Format: `[LMhash]:NThash` (LM optional, NT must be prefixed with `:`).
-
-* `-aesKey`: AES128/256 key for [pass-the-key](https://www.thehacker.recipes/ad/movement/kerberos/ptk) authentication (Kerberos).
-
-* `-k`: use Kerberos authentication (via a Ccache if `KRB5CCNAME` is set).
-
-* `-no-pass`: required when no password is provided or when using `-k`.
-
-* `-dc-ip`: IP address of the domain controller to use instead of DNS.
-
-* `-debug`: enables verbose debugging output.
+<!--@include: ./_auth-options.md-->
 
 ## Specificities
 
-smbexec.py introduces some options specific to the service-based execution model:
-
-* `-codec`: sets the Windows output encoding (default: `latin-1`).  
-  Useful for Unicode output on non-English systems.
-
-* `-service-name`: specify a custom service name instead of a random one.
-
-* `-shell-type`: either `cmd` (default) or `powershell`.
-
-* `-keytab`: authenticate using Kerberos keys from a KEYTAB file.
-
-* `-share`: share where the output will be grabbed from (default C$)
-
-* `-mode`: controls how command output is retrieved.  
-  - `SHARE` (default): use the existing share specified with `-share` on the target (e.g. `C$`, `ADMIN$`) to store and read command output.  
-  - `SERVER`: start a local SMB server on the attacking host and have the target connect back to it to deliver command output.
+* `-mode`: how command output is retrieved.
+  - `SHARE` (default): write/read the output via a share on the target (e.g. `C$`, `ADMIN$`).
+  - `SERVER`: start a local SMB server on the attacking host and have the target connect back to it (needs root locally, and SMB egress from the target).
+* `-share`: the share to grab output from in `SHARE` mode (default `C$`).
+* `-shell-type`: `cmd` (default) or `powershell`.
+* `-service-name`: use a fixed service name instead of a random one.
+* `-codec`: output codec (match the target's codepage via `chcp.com`).
+* `-keytab`, `-target-ip`, `-port` (`139`/`445`): Kerberos keytab and connection options.
 
 ```bash
 # Cleartext authentication
