@@ -1,12 +1,11 @@
 # GetNPUsers.py
 
-[GetNPUsers.py](https://github.com/SecureAuthCorp/impacket/blob/master/examples/GetNPUsers.py) can be used to retrieve domain users who have "Do not require Kerberos preauthentication" set and ask for their TGTs without knowing their passwords. It is then possible to attempt to crack the session key sent along the ticket to retrieve the user password. This attack is known as [ASREProast](https://www.thehacker.recipes/ad/movement/kerberos/asreproast).
+[GetNPUsers.py](https://github.com/fortra/impacket/blob/master/examples/GetNPUsers.py) can be used to retrieve domain users who have "Do not require Kerberos preauthentication" set and ask for their TGTs without knowing their passwords. It is then possible to attempt to crack the session key sent along the ticket to retrieve the user password. This attack is known as [ASREProast](https://www.thehacker.recipes/ad/movement/kerberos/asreproast).
 
 {% hint style="info" %}
 This script can dynamically obtain the list of users in the domain
 
-* either through an [RPC null session](https://www.thehacker.recipes/ad/recon/ms-rpc#null-sessions)
-* or with an authenticated LDAP access to the domain (user or computer account)
+* through an LDAP bind (authenticated with a user or computer account, or anonymous when the domain controller permits it)
 
 If the users list cannot be dynamically retrieved, a file can be supplied.
 {% endhint %}
@@ -37,12 +36,12 @@ It also has the following specific command line arguments:
 * `-usersfile`: a file with usernames to test. One username per line must be specified (just the username, no domain needed). If omitted, the script will automatically identify user accounts with "Do not require Kerberos preauthentication" in the domain via LDAP.
 
 {% hint style="info" %}
-If the `-usersfile` argument is not supplied, and no credentials are set (hashes, password, ticket), the script will try to retrieve the users list through the RPC `enumdomusers` command through an [RPC null session](https://www.thehacker.recipes/ad/recon/ms-rpc#null-sessions).
+If the `-usersfile` argument is not supplied, the script will attempt to identify user accounts with "Do not require Kerberos preauthentication" via LDAP (authenticated bind or anonymous bind when permitted by the domain controller).
 {% endhint %}
 
 {% code overflow="wrap" %}
 ```bash
-# users list dynamically queried with an RPC null session
+# users list dynamically queried with an LDAP anonymous bind
 GetNPUsers.py -request -format hashcat -outputfile ASREProastables.txt -dc-ip $KeyDistributionCenter 'DOMAIN/'
 
 # with a users file
