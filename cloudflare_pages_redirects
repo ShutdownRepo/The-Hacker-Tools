@@ -1,4 +1,9 @@
 # https://developers.cloudflare.com/pages/configuration/redirects/
 # [source]  [destination]   [code?]
 
-# Every GitBook URL maps 1:1 to the VitePress build, so no redirects are needed yet.
+# GitBook URLs map 1:1 to the VitePress build, except the renamed pages below.
+
+# Static redirects
+/mimikatz/modules/service/undefined   /mimikatz/modules/service/minus   301
+/mimikatz/modules/service/+   /mimikatz/modules/service/plus   301
+/mimikatz/modules/service/%2B   /mimikatz/modules/service/plus   301

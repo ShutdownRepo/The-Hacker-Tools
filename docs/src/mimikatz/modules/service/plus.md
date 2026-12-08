@@ -3,7 +3,10 @@ authors: ShutdownRepo
 category: mimikatz
 ---
 
-# +
+# plus
+
+> [!NOTE]
+> This page documents `service::+`. It is named "plus" because `+` is not practical as a file name or URL.
 
 `service::+` installs `mimikatzsvc` by issuing `rpc::server service::me exit`.
 

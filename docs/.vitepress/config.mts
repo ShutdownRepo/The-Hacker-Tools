@@ -695,12 +695,12 @@ export default defineConfig({
                                 "link": "/mimikatz/modules/service/index.md",
                                 "items": [
                                     {
-                                        "text": "-",
-                                        "link": "/mimikatz/modules/service/undefined.md"
+                                        "text": "minus",
+                                        "link": "/mimikatz/modules/service/minus.md"
                                     },
                                     {
-                                        "text": "+",
-                                        "link": "/mimikatz/modules/service/+.md"
+                                        "text": "plus",
+                                        "link": "/mimikatz/modules/service/plus.md"
                                     },
                                     {
                                         "text": "preshutdown",

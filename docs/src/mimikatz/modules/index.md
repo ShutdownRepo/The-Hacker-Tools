@@ -197,8 +197,8 @@ category: mimikatz
 
 ### service
 
-* [`service::-`](service/undefined.md) removes the `mimikatzsvc` service
-* [`service::+`](service/+.md) installs the `mimikatzsvc` service by issuing `rpc::server service::me exit`
+* [`service::-`](service/minus.md) removes the `mimikatzsvc` service
+* [`service::+`](service/plus.md) installs the `mimikatzsvc` service by issuing `rpc::server service::me exit`
 * [`service::preshutdown`](service/preshutdown.md) pre-shuts down a specified service by sending a `SERVICE_CONTROL_PRESHUTDOWN` signal
 * [`service::remove`](service/remove.md) removes the specified service (It must be used with caution)
 * [`service::resume`](service/resume.md) resumes a specified service, after successful suspending, by sending a `SERVICE_CONTROL_CONTINUE` signal
